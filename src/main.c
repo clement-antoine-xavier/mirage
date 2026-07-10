@@ -10,6 +10,16 @@ int main(void)
     {
         return EXIT_FAILURE;
     }
+
+    while (!mirage_should_close(mirage))
+    {
+        if (mirage_routine(mirage) == EXIT_FAILURE)
+        {
+            terminate_mirage(mirage);
+            return EXIT_FAILURE;
+        }
+    }
+
     terminate_mirage(mirage);
     return EXIT_SUCCESS;
 }

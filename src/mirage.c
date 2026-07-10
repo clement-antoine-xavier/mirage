@@ -32,3 +32,26 @@ void terminate_mirage(mirage_t *mirage)
     free(mirage);
     SDL_Quit();
 }
+
+bool mirage_should_close(mirage_t *mirage)
+{
+    return mirage->should_close;
+}
+
+static void handle_events(mirage_t *mirage)
+{
+    SDL_Event event = {0};
+    while (SDL_PollEvent(&event))
+    {
+        if (event.type == SDL_EVENT_QUIT)
+        {
+            mirage->should_close = true;
+        }
+    }
+}
+
+int mirage_routine(mirage_t *mirage)
+{
+    handle_events(mirage);
+    return EXIT_SUCCESS;
+}
